@@ -1,26 +1,72 @@
 /**
- * Central site & affiliate configuration.
- * Connect your domain, Amazon Associates tag, and analytics in `.env.local`
- * or update the defaults here.
+ * Central site & multi-country affiliate configuration.
+ * Connect your domain, Amazon Associates tags (India & USA), and analytics
+ * in `.env.local` or update the defaults here.
  */
 
+export type CountryCode = "IN" | "US";
+
+export interface MarketConfig {
+  code: CountryCode;
+  label: string;
+  flag: string;
+  currency: string;
+  domain: string;
+  amazonTag: string;
+  budgetTiers: readonly number[];
+  popularTier: number;
+}
+
 export const SITE_CONFIG = {
-  name: "Toys Under",
+  name: "DealFlip",
   tagline: "If parents didn’t love it, it’s not here.",
   description:
-    "Hand-curated kids’ toys and gifts sorted by budget ($10, $25, $50, $100, $150), age, and occasion. No filler, no paid placements.",
+    "Hand-curated kids’ toys and gifts sorted by exact price and budget tier. Switch between India (₹) and USA ($) anytime.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-  amazonTag:
-    process.env.AMAZON_ASSOCIATES_TAG ||
-    process.env.NEXT_PUBLIC_AMAZON_TAG ||
-    "your-tag-20",
   gaId: process.env.NEXT_PUBLIC_GA_ID || "",
   affiliateDisclosure:
-    "As an Amazon Associate, we earn from qualifying purchases. Prices and availability are accurate as of the time of viewing on Amazon.",
+    "As an Amazon Associate, we earn from qualifying purchases. Prices shown are reference prices; check Amazon for the live price at checkout.",
 } as const;
 
-export const BUDGET_TIERS = [10, 25, 50, 100, 150] as const;
-export type BudgetTier = (typeof BUDGET_TIERS)[number];
+export const MARKETS: Record<CountryCode, MarketConfig> = {
+  IN: {
+    code: "IN",
+    label: "India",
+    flag: "🇮🇳",
+    currency: "₹",
+    domain: "amazon.in",
+    amazonTag:
+      process.env.NEXT_PUBLIC_AMAZON_TAG_IN ||
+      process.env.AMAZON_ASSOCIATES_TAG ||
+      "dealflipin-21",
+    budgetTiers: [500, 1000, 2000, 5000, 10000],
+    popularTier: 1000,
+  },
+  US: {
+    code: "US",
+    label: "USA",
+    flag: "🇺🇸",
+    currency: "$",
+    domain: "amazon.com",
+    amazonTag:
+      process.env.NEXT_PUBLIC_AMAZON_TAG_US ||
+      process.env.NEXT_PUBLIC_AMAZON_TAG ||
+      "your-tag-20",
+    budgetTiers: [10, 25, 50, 100, 150],
+    popularTier: 25,
+  },
+};
+
+export function getMarketConfig(country?: string | null): MarketConfig {
+  if (country === "US") return MARKETS.US;
+  return MARKETS.IN;
+}
+
+export function formatPrice(amount: number, country: CountryCode): string {
+  const m = MARKETS[country];
+  const locale = country === "IN" ? "en-IN" : "en-US";
+  return `${m.currency}${amount.toLocaleString(locale)}`;
+}
 
 export const AGE_GROUPS = [
   { slug: "toddler", label: "Toddlers (1–3 yrs)", shortLabel: "1–3 yrs" },
@@ -45,9 +91,24 @@ export const CATEGORIES = [
 ] as const;
 
 /**
- * Builds an outbound Amazon affiliate URL with the configured Associates tag.
+ * Builds an outbound Amazon affiliate URL for the selected country.
+ * Uses direct `/dp/ASIN` when a verified country ASIN is set; otherwise uses
+ * an Amazon search URL filtered to the exact budget ceiling so it never 404s.
  */
-export function buildAmazonUrl(asin: string): string {
-  const tag = encodeURIComponent(SITE_CONFIG.amazonTag);
-  return `https://www.amazon.com/dp/${encodeURIComponent(asin)}?tag=${tag}`;
+export function buildAmazonUrl(opts: {
+  country: CountryCode;
+  asin?: string;
+  productName: string;
+  maxPrice?: number;
+}): string {
+  const market = MARKETS[opts.country];
+  const tag = encodeURIComponent(market.amazonTag);
+
+  if (opts.asin && opts.asin.trim().length > 0) {
+    return `https://www.${market.domain}/dp/${encodeURIComponent(opts.asin.trim())}?tag=${tag}`;
+  }
+
+  const q = encodeURIComponent(opts.productName);
+  const priceCap = opts.maxPrice ? `&rh=p_36%3A-${Math.round(opts.maxPrice * 100)}` : "";
+  return `https://www.${market.domain}/s?k=${q}${priceCap}&tag=${tag}`;
 }

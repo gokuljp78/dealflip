@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -20,10 +21,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-stone-50/40 font-sans text-stone-900 antialiased">
-        <Header />
-        <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">{children}</main>
-        <Footer />
+      <body className="min-h-screen bg-stone-50 font-sans text-stone-900 antialiased">
+        <Suspense fallback={<div className="h-16 border-b border-stone-200 bg-white" />}>
+          <Header />
+        </Suspense>
+        <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">{children}</main>
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
       </body>
     </html>
   );

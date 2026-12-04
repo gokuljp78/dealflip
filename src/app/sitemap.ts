@@ -1,15 +1,18 @@
 import type { MetadataRoute } from "next";
-import { BUDGET_TIERS, SITE_CONFIG } from "@/config/site";
+import { MARKETS, SITE_CONFIG } from "@/config/site";
 import { getAllProducts } from "@/lib/catalog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_CONFIG.siteUrl.replace(/\/$/, "");
   const products = getAllProducts(false);
+  const allTiers = Array.from(
+    new Set([...MARKETS.IN.budgetTiers, ...MARKETS.US.budgetTiers])
+  );
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${base}/`, lastModified: new Date(), changeFrequency: "daily", priority: 1 },
-    ...BUDGET_TIERS.map((tier) => ({
-      url: `${base}/under/${tier}`,
+    ...allTiers.map((tier) => ({
+      url: `${base}/${tier}`,
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
       priority: 0.9,

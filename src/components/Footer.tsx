@@ -1,29 +1,37 @@
 import Link from "next/link";
-import { BUDGET_TIERS, SITE_CONFIG } from "@/config/site";
+import { SITE_CONFIG } from "@/config/site";
+import { getServerMarket } from "@/lib/country";
+import { DealFlipLogo } from "@/components/Logo";
 
-export function Footer() {
+export async function Footer() {
+  const market = await getServerMarket();
+
   return (
     <footer className="mt-20 border-t border-stone-200 bg-stone-50">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="grid gap-8 sm:grid-cols-3">
           <div>
-            <p className="text-base font-bold text-stone-900">
-              {SITE_CONFIG.name}
-            </p>
+            <div className="flex items-center gap-2">
+              <DealFlipLogo size="sm" />
+              <span className="text-xs font-medium text-stone-500">
+                ({market.flag} {market.label})
+              </span>
+            </div>
             <p className="mt-2 text-sm text-stone-600">{SITE_CONFIG.tagline}</p>
           </div>
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-              Shop by Budget
+              Shop by Budget ({market.currency})
             </p>
             <ul className="mt-3 space-y-2 text-sm text-stone-600">
-              {BUDGET_TIERS.map((tier) => (
+              {market.budgetTiers.map((tier) => (
                 <li key={tier}>
                   <Link
-                    href={`/under/${tier}`}
+                    href={`/${tier}`}
                     className="hover:text-stone-900 hover:underline"
                   >
-                    Best Toys Under ${tier}
+                    Best Deals Under {market.currency}
+                    {tier.toLocaleString(market.code === "IN" ? "en-IN" : "en-US")}
                   </Link>
                 </li>
               ))}
@@ -35,18 +43,13 @@ export function Footer() {
             </p>
             <ul className="mt-3 space-y-2 text-sm text-stone-600">
               <li>
-                <Link href="/feed.xml" className="hover:text-stone-900 hover:underline">
-                  RSS Feed (/feed.xml)
+                <Link href="/search" className="hover:text-stone-900 hover:underline">
+                  Search Deals
                 </Link>
               </li>
               <li>
                 <Link href="/sitemap.xml" className="hover:text-stone-900 hover:underline">
                   Sitemap
-                </Link>
-              </li>
-              <li>
-                <Link href="/admin" className="hover:text-stone-900 hover:underline">
-                  Curator Admin
                 </Link>
               </li>
             </ul>

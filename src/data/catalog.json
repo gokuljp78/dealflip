@@ -3,23 +3,31 @@
     "id": "plus-plus-big-tube",
     "slug": "plus-plus-big-tube-70-piece",
     "name": "Plus-Plus BIG Tube (70-Piece)",
-    "asin": "B07N1M4B3P",
-    "budgetTier": 10,
+    "brand": "Plus-Plus",
+    "rating": 4.7,
+    "reviewCount": "2.1K",
+    "prime": true,
     "ageGroups": ["toddler", "preschool"],
     "occasions": ["travel", "rainy-day", "birthday"],
     "category": "stem-building",
     "shortPitch": "Chunky, single-shape interlocking blocks that fit in a diaper bag and keep toddlers busy at restaurants.",
-    "whyParentsLoveIt": "Zero tiny choking hazards, dishwasher-safe, and surprisingly open-ended for a $10 tube.",
+    "whyParentsLoveIt": "Zero tiny choking hazards, dishwasher-safe, and surprisingly open-ended.",
     "badge": "Travel MVP",
     "published": true,
-    "createdAt": "2026-01-15T10:00:00.000Z"
+    "createdAt": "2026-01-15T10:00:00.000Z",
+    "markets": {
+      "IN": { "available": true, "price": 499, "mrp": 699 },
+      "US": { "available": true, "price": 9.99, "mrp": 12.99 }
+    }
   },
   {
     "id": "crayola-twistables-24",
     "slug": "crayola-twistables-crayons-24-pack",
     "name": "Crayola Twistables Crayons (24-Pack)",
-    "asin": "B00006IBOU",
-    "budgetTier": 10,
+    "brand": "Crayola",
+    "rating": 4.8,
+    "reviewCount": "14.5K",
+    "prime": true,
     "ageGroups": ["toddler", "preschool", "kids-5-7"],
     "occasions": ["travel", "rainy-day", "christmas"],
     "category": "arts-crafts",
@@ -27,29 +35,71 @@
     "whyParentsLoveIt": "Lasts 3x longer than regular crayons and survives being dropped on tile floors.",
     "badge": "Stocking Stuffer",
     "published": true,
-    "createdAt": "2026-01-16T10:00:00.000Z"
+    "createdAt": "2026-01-16T10:00:00.000Z",
+    "markets": {
+      "IN": { "available": true, "price": 399, "mrp": 549 },
+      "US": { "available": true, "price": 7.99, "mrp": 9.99 }
+    }
   },
   {
     "id": "uno-card-game",
     "slug": "uno-classic-card-game",
-    "name": "UNO Classic Card Game",
-    "asin": "B07P6MZPK3",
-    "budgetTier": 10,
+    "name": "UNO Card Games Collection",
+    "brand": "Mattel",
+    "rating": 4.6,
+    "reviewCount": "38.2K",
+    "prime": true,
     "ageGroups": ["kids-5-7", "tweens-8-12"],
     "occasions": ["travel", "rainy-day", "birthday", "christmas"],
     "category": "board-games",
-    "shortPitch": "The undisputed king of 15-minute family card games—easy enough for a 6-year-old, ruthless enough for grandparents.",
+    "shortPitch": "The undisputed king of 15-minute family card games—browse Classic, Flip, All Wild, and No Mercy editions.",
     "whyParentsLoveIt": "Teaches number/color matching and turn-taking without a 20-page rulebook.",
-    "badge": "Classic",
+    "badge": "4 Editions",
     "published": true,
-    "createdAt": "2026-01-17T10:00:00.000Z"
+    "createdAt": "2026-01-17T10:00:00.000Z",
+    "markets": {
+      "IN": { "available": true, "price": 199, "mrp": 299 },
+      "US": { "available": true, "price": 6.49, "mrp": 8.99 }
+    },
+    "variants": [
+      {
+        "name": "UNO Classic Card Game",
+        "note": "Original 108-card family favorite",
+        "markets": {
+          "IN": { "available": true, "price": 199 },
+          "US": { "available": true, "price": 6.49 }
+        }
+      },
+      {
+        "name": "UNO Flip! Card Game",
+        "note": "Double-sided deck with Light & Dark sides",
+        "markets": {
+          "IN": { "available": true, "price": 249 },
+          "US": { "available": true, "price": 6.99 }
+        }
+      },
+      {
+        "name": "UNO All Wild Card Game",
+        "note": "Every card is a Wild Card — zero color matching needed",
+        "markets": {
+          "IN": { "available": true, "price": 299 },
+          "US": { "available": true, "price": 6.99 }
+        }
+      },
+      {
+        "name": "UNO Show 'Em No Mercy",
+        "note": "Most ruthless edition with +4, +6, and +10 cards",
+        "markets": {
+          "IN": { "available": true, "price": 449 },
+          "US": { "available": true, "price": 9.99 }
+        }
+      }
+    ]
   },
   {
     "id": "spot-it-classic",
     "slug": "spot-it-classic-card-game",
     "name": "Spot It! Classic",
-    "asin": "B0039S7NO6",
-    "budgetTier": 10,
     "ageGroups": ["preschool", "kids-5-7", "tweens-8-12"],
     "occasions": ["travel", "rainy-day", "birthday"],
     "category": "board-games",
@@ -57,14 +107,16 @@
     "whyParentsLoveIt": "Takes 30 seconds to learn and fits in any backpack or glovebox.",
     "badge": "Parent Pick",
     "published": true,
-    "createdAt": "2026-01-18T10:00:00.000Z"
+    "createdAt": "2026-01-18T10:00:00.000Z",
+    "markets": {
+      "IN": { "available": true, "price": 475 },
+      "US": { "available": true, "price": 9.99 }
+    }
   },
   {
     "id": "magnatiles-micro-26",
     "slug": "magna-tiles-micromags-26-piece-travel",
     "name": "Magna-Tiles microMAGS 26-Piece Travel Set",
-    "asin": "B0CX23V2ZK",
-    "budgetTier": 25,
     "ageGroups": ["preschool", "kids-5-7"],
     "occasions": ["travel", "birthday", "rainy-day"],
     "category": "stem-building",
@@ -72,14 +124,16 @@
     "whyParentsLoveIt": "All the magic of full-size Magna-Tiles in a compact tin that doesn't take over the living room.",
     "badge": "Travel MVP",
     "published": true,
-    "createdAt": "2026-01-19T10:00:00.000Z"
+    "createdAt": "2026-01-19T10:00:00.000Z",
+    "markets": {
+      "IN": { "available": true, "price": 999 },
+      "US": { "available": true, "price": 19.99 }
+    }
   },
   {
     "id": "outfoxed-board-game",
     "slug": "outfoxed-cooperative-board-game",
     "name": "Outfoxed! Cooperative Whodunit Game",
-    "asin": "B00UB7K53W",
-    "budgetTier": 25,
     "ageGroups": ["preschool", "kids-5-7"],
     "occasions": ["rainy-day", "birthday", "christmas"],
     "category": "board-games",
@@ -87,14 +141,16 @@
     "whyParentsLoveIt": "Cooperative play means zero bedtime meltdowns over who lost.",
     "badge": "Best Seller",
     "published": true,
-    "createdAt": "2026-01-20T10:00:00.000Z"
+    "createdAt": "2026-01-20T10:00:00.000Z",
+    "markets": {
+      "IN": { "available": true, "price": 949 },
+      "US": { "available": true, "price": 21.99 }
+    }
   },
   {
     "id": "fat-brain-dimpl",
     "slug": "fat-brain-toys-dimpl-sensory",
     "name": "Fat Brain Toys Dimpl",
-    "asin": "B0792K5B6G",
-    "budgetTier": 25,
     "ageGroups": ["toddler"],
     "occasions": ["travel", "birthday", "christmas"],
     "category": "pretend-play",
@@ -102,74 +158,84 @@
     "whyParentsLoveIt": "Indestructible, BPA-free, and endlessly calming in the car seat.",
     "badge": "Toddler Hit",
     "published": true,
-    "createdAt": "2026-01-21T10:00:00.000Z"
+    "createdAt": "2026-01-21T10:00:00.000Z",
+    "markets": {
+      "IN": { "available": true, "price": 899 },
+      "US": { "available": true, "price": 14.95 }
+    }
   },
   {
     "id": "lego-creator-3in1-dino",
     "slug": "lego-creator-3-in-1-mighty-dinosaurs",
     "name": "LEGO Creator 3-in-1 Mighty Dinosaurs",
-    "asin": "B01KJEOCDW",
-    "budgetTier": 25,
     "ageGroups": ["kids-5-7", "tweens-8-12"],
     "occasions": ["birthday", "rainy-day", "christmas"],
     "category": "stem-building",
     "shortPitch": "Build a T-Rex, then tear it down and rebuild it into a Triceratops or Pterodactyl from the same bricks.",
-    "whyParentsLoveIt": "Three distinct builds for under $25—unbeatable replay value.",
+    "whyParentsLoveIt": "Three distinct builds in one box—unbeatable replay value.",
     "badge": "High Replay",
     "published": true,
-    "createdAt": "2026-01-22T10:00:00.000Z"
+    "createdAt": "2026-01-22T10:00:00.000Z",
+    "markets": {
+      "IN": { "available": true, "price": 999 },
+      "US": { "available": true, "price": 14.99 }
+    }
   },
   {
     "id": "ticket-to-ride-first-journey",
     "slug": "ticket-to-ride-first-journey",
     "name": "Ticket to Ride: First Journey",
-    "asin": "B01J76L23Q",
-    "budgetTier": 50,
     "ageGroups": ["kids-5-7", "tweens-8-12"],
     "occasions": ["rainy-day", "birthday", "christmas"],
     "category": "board-games",
-    "shortPitch": "The gateway strategy game—collect train cards and connect US cities in 20 minutes flat.",
-    "whyParentsLoveIt": "Teaches US geography and planning ahead without feeling like homework.",
+    "shortPitch": "The gateway strategy game—collect train cards and connect cities in 20 minutes flat.",
+    "whyParentsLoveIt": "Teaches geography and planning ahead without feeling like homework.",
     "badge": "Family Night",
     "published": true,
-    "createdAt": "2026-01-23T10:00:00.000Z"
+    "createdAt": "2026-01-23T10:00:00.000Z",
+    "markets": {
+      "IN": { "available": true, "price": 1899 },
+      "US": { "available": true, "price": 34.99 }
+    }
   },
   {
     "id": "stomp-rocket-dueling",
     "slug": "stomp-rocket-dueling-rockets",
     "name": "Stomp Rocket Dueling Rockets",
-    "asin": "B00000J05A",
-    "budgetTier": 50,
     "ageGroups": ["preschool", "kids-5-7", "tweens-8-12"],
     "occasions": ["birthday", "christmas"],
     "category": "outdoor-active",
-    "shortPitch": "Two kids stomp at the same time to launch foam rockets up to 200 feet—no batteries, pure backyard chaos.",
+    "shortPitch": "Two kids stomp at the same time to launch foam rockets up to 200 feet—no batteries, pure outdoor fun.",
     "whyParentsLoveIt": "Burns off an hour of afternoon energy in 15 minutes.",
     "badge": "Backyard Hit",
     "published": true,
-    "createdAt": "2026-01-24T10:00:00.000Z"
+    "createdAt": "2026-01-24T10:00:00.000Z",
+    "markets": {
+      "IN": { "available": true, "price": 1799 },
+      "US": { "available": true, "price": 29.99 }
+    }
   },
   {
     "id": "melissa-doug-ice-cream-counter",
     "slug": "melissa-doug-wooden-ice-cream-counter",
     "name": "Melissa & Doug Wooden Scoop & Serve Ice Cream Counter",
-    "asin": "B01B1V1G5K",
-    "budgetTier": 50,
     "ageGroups": ["toddler", "preschool"],
     "occasions": ["birthday", "christmas", "rainy-day"],
     "category": "pretend-play",
     "shortPitch": "A 28-piece wooden ice cream shop with a scooper that actually lifts and stacks the scoops.",
-    "whyParentsLoveIt": "Solid wood, zero batteries, and sparks hours of 'may I take your order?' pretend play.",
+    "whyParentsLoveIt": "Solid wood, zero batteries, and sparks hours of pretend play.",
     "badge": "Parent Pick",
     "published": true,
-    "createdAt": "2026-01-25T10:00:00.000Z"
+    "createdAt": "2026-01-25T10:00:00.000Z",
+    "markets": {
+      "IN": { "available": true, "price": 1999 },
+      "US": { "available": true, "price": 44.99 }
+    }
   },
   {
     "id": "crayola-light-up-tracing-pad",
     "slug": "crayola-light-up-tracing-pad",
     "name": "Crayola Light-Up Tracing Pad",
-    "asin": "B0084B3618",
-    "budgetTier": 50,
     "ageGroups": ["kids-5-7", "tweens-8-12"],
     "occasions": ["rainy-day", "birthday", "travel"],
     "category": "arts-crafts",
@@ -177,29 +243,33 @@
     "whyParentsLoveIt": "Builds drawing confidence fast and keeps kids off screens during quiet time.",
     "badge": "Creative Pick",
     "published": true,
-    "createdAt": "2026-01-26T10:00:00.000Z"
+    "createdAt": "2026-01-26T10:00:00.000Z",
+    "markets": {
+      "IN": { "available": true, "price": 1699 },
+      "US": { "available": true, "price": 29.99 }
+    }
   },
   {
     "id": "magnatiles-classic-100",
     "slug": "magna-tiles-classic-100-piece-set",
     "name": "Magna-Tiles Classic 100-Piece Set",
-    "asin": "B000CBSNRY",
-    "budgetTier": 100,
     "ageGroups": ["toddler", "preschool", "kids-5-7"],
     "occasions": ["birthday", "christmas", "rainy-day"],
     "category": "stem-building",
     "shortPitch": "The gold standard of magnetic building tiles—strong rivets, crystal-clear colors, and compatible with every set.",
-    "whyParentsLoveIt": "Gets played with daily from age 2 to age 9. Worth every penny.",
+    "whyParentsLoveIt": "Gets played with daily from age 2 to age 9. Worth every rupee/dollar.",
     "badge": "Hall of Fame",
     "published": true,
-    "createdAt": "2026-01-27T10:00:00.000Z"
+    "createdAt": "2026-01-27T10:00:00.000Z",
+    "markets": {
+      "IN": { "available": true, "price": 4499 },
+      "US": { "available": true, "price": 89.99 }
+    }
   },
   {
     "id": "micro-kickboard-mini-deluxe",
     "slug": "micro-kickboard-mini-deluxe-led-scooter",
     "name": "Micro Kickboard Mini Deluxe LED Scooter",
-    "asin": "B07H4L4K3J",
-    "budgetTier": 100,
     "ageGroups": ["toddler", "preschool"],
     "occasions": ["birthday", "christmas"],
     "category": "outdoor-active",
@@ -207,14 +277,16 @@
     "whyParentsLoveIt": "Glides silently on sidewalks and holds up for hand-me-downs.",
     "badge": "Best Scooter",
     "published": true,
-    "createdAt": "2026-01-28T10:00:00.000Z"
+    "createdAt": "2026-01-28T10:00:00.000Z",
+    "markets": {
+      "IN": { "available": true, "price": 4999 },
+      "US": { "available": true, "price": 89.99 }
+    }
   },
   {
     "id": "snap-circuits-300",
     "slug": "snap-circuits-sc-300-electronics-kit",
     "name": "Snap Circuits SC-300 Electronics Exploration Kit",
-    "asin": "B0000683A4",
-    "budgetTier": 100,
     "ageGroups": ["tweens-8-12"],
     "occasions": ["birthday", "christmas", "rainy-day"],
     "category": "stem-building",
@@ -222,14 +294,16 @@
     "whyParentsLoveIt": "Real STEM learning that feels like magic when the fan actually launches.",
     "badge": "STEM Favorite",
     "published": true,
-    "createdAt": "2026-01-29T10:00:00.000Z"
+    "createdAt": "2026-01-29T10:00:00.000Z",
+    "markets": {
+      "IN": { "available": true, "price": 3999 },
+      "US": { "available": true, "price": 69.99 }
+    }
   },
   {
     "id": "nugget-comfort-play-couch",
     "slug": "brentwood-originals-kids-modular-play-couch",
     "name": "Modular Kids Play Couch (4-Piece)",
-    "asin": "B08L5V9K1M",
-    "budgetTier": 150,
     "ageGroups": ["toddler", "preschool", "kids-5-7"],
     "occasions": ["birthday", "christmas", "rainy-day"],
     "category": "pretend-play",
@@ -237,14 +311,16 @@
     "whyParentsLoveIt": "Saves your actual living room sofa cushions from being turned into a trampoline.",
     "badge": "Big Gift",
     "published": true,
-    "createdAt": "2026-01-30T10:00:00.000Z"
+    "createdAt": "2026-01-30T10:00:00.000Z",
+    "markets": {
+      "IN": { "available": true, "price": 8999 },
+      "US": { "available": true, "price": 139.00 }
+    }
   },
   {
     "id": "strider-12-sport-balance-bike",
     "slug": "strider-12-sport-balance-bike",
     "name": "Strider 12 Sport Balance Bike",
-    "asin": "B00IZUGN6E",
-    "budgetTier": 150,
     "ageGroups": ["toddler", "preschool"],
     "occasions": ["birthday", "christmas"],
     "category": "outdoor-active",
@@ -252,6 +328,10 @@
     "whyParentsLoveIt": "Flat-free foam tires and tool-free seat adjustment as they grow.",
     "badge": "Milestone Gift",
     "published": true,
-    "createdAt": "2026-01-31T10:00:00.000Z"
+    "createdAt": "2026-01-31T10:00:00.000Z",
+    "markets": {
+      "IN": { "available": true, "price": 7999 },
+      "US": { "available": true, "price": 129.99 }
+    }
   }
 ]

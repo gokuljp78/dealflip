@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { formatPrice, getMarketConfig } from "@/config/site";
 import { getProductBySlug } from "@/lib/catalog";
 
 const CATEGORY_STYLES: Record<
@@ -52,36 +53,42 @@ function escapeXml(str: string): string {
 }
 
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await params;
+  const countryParam = req.nextUrl.searchParams.get("country");
+  const market = getMarketConfig(countryParam);
   const product = getProductBySlug(slug);
 
   const style =
     (product && CATEGORY_STYLES[product.category]) ||
     CATEGORY_STYLES["stem-building"];
 
-  const title = product ? product.name : "Curated Toy";
-  const tier = product ? `Under $${product.budgetTier}` : "Parent Pick";
-  const truncatedTitle =
-    title.length > 34 ? `${title.slice(0, 32).trim()}…` : title;
+  const title = product ? product.name : "Curated Deal";
+  const listing = product?.markets?.[market.code];
+  const priceText = listing?.available
+    ? formatPrice(listing.price, market.code)
+    : "DealFlip Pick";
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  const truncatedTitle =
+    title.length > 26 ? `${title.slice(0, 24).trim()}…` : title;
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="${style.bg1}" />
       <stop offset="100%" stop-color="${style.bg2}" />
     </linearGradient>
   </defs>
-  <rect width="640" height="400" fill="url(#bg)" />
-  <circle cx="540" cy="70" r="90" fill="#ffffff" fill-opacity="0.35" />
-  <circle cx="90" cy="340" r="110" fill="#ffffff" fill-opacity="0.25" />
-  <rect x="24" y="24" width="130" height="34" rx="17" fill="#1C1917" />
-  <text x="89" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">${escapeXml(tier)}</text>
-  <text x="320" y="195" font-family="system-ui, -apple-system, sans-serif" font-size="96" text-anchor="middle">${style.emoji}</text>
-  <text x="320" y="275" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#1C1917" text-anchor="middle">${escapeXml(truncatedTitle)}</text>
-  <text x="320" y="308" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="${style.accent}" text-anchor="middle">${escapeXml(style.label)}</text>
+  <rect width="400" height="400" rx="16" fill="url(#bg)" />
+  <circle cx="330" cy="70" r="65" fill="#ffffff" fill-opacity="0.35" />
+  <circle cx="70" cy="340" r="80" fill="#ffffff" fill-opacity="0.25" />
+  <rect x="20" y="20" width="110" height="32" rx="16" fill="#1C1917" />
+  <text x="75" y="41" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">${escapeXml(priceText)}</text>
+  <text x="200" y="200" font-family="system-ui, -apple-system, sans-serif" font-size="92" text-anchor="middle">${style.emoji}</text>
+  <text x="200" y="275" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1C1917" text-anchor="middle">${escapeXml(truncatedTitle)}</text>
+  <text x="200" y="305" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="${style.accent}" text-anchor="middle">${escapeXml(style.label)}</text>
 </svg>`;
 
   return new Response(svg, {

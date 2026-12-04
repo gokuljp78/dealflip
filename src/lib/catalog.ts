@@ -1,13 +1,28 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { BudgetTier } from "@/config/site";
+import type { CountryCode } from "@/config/site";
+
+export interface MarketListing {
+  available: boolean;
+  price: number;
+  mrp?: number;
+  asin?: string;
+}
+
+export interface ProductVariant {
+  name: string;
+  note?: string;
+  markets: Partial<Record<CountryCode, MarketListing>>;
+}
 
 export interface ToyProduct {
   id: string;
   slug: string;
   name: string;
-  asin: string;
-  budgetTier: BudgetTier;
+  brand?: string;
+  rating?: number;
+  reviewCount?: string;
+  prime?: boolean;
   ageGroups: string[];
   occasions: string[];
   category: string;
@@ -17,6 +32,8 @@ export interface ToyProduct {
   badge?: string;
   published: boolean;
   createdAt: string;
+  markets: Partial<Record<CountryCode, MarketListing>>;
+  variants?: ProductVariant[];
 }
 
 const CATALOG_PATH = path.join(process.cwd(), "src", "data", "catalog.json");
@@ -35,15 +52,21 @@ export function getProductBySlug(slug: string): ToyProduct | undefined {
 }
 
 export function filterProducts(opts: {
+  country: CountryCode;
   budget?: number;
   age?: string;
   occasion?: string;
   category?: string;
   q?: string;
 }): ToyProduct[] {
-  let items = getAllProducts(false);
+  let items = getAllProducts(false).filter(
+    (p) => p.markets?.[opts.country]?.available
+  );
+
   if (opts.budget) {
-    items = items.filter((p) => p.budgetTier <= opts.budget!);
+    items = items.filter(
+      (p) => (p.markets[opts.country]?.price ?? Infinity) <= opts.budget!
+    );
   }
   if (opts.age) {
     items = items.filter((p) => p.ageGroups.includes(opts.age!));
@@ -63,7 +86,12 @@ export function filterProducts(opts: {
         p.whyParentsLoveIt.toLowerCase().includes(query)
     );
   }
-  return items;
+
+  return items.sort(
+    (a, b) =>
+      (a.markets[opts.country]?.price ?? 0) -
+      (b.markets[opts.country]?.price ?? 0)
+  );
 }
 
 export function saveProducts(items: ToyProduct[]): void {

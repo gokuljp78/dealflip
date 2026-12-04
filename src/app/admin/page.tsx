@@ -1,12 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  AGE_GROUPS,
-  BUDGET_TIERS,
-  CATEGORIES,
-  OCCASIONS,
-} from "@/config/site";
+import { AGE_GROUPS, CATEGORIES, OCCASIONS } from "@/config/site";
 import type { ToyProduct } from "@/lib/catalog";
 
 export default function AdminPage() {
@@ -17,8 +12,10 @@ export default function AdminPage() {
 
   // Form state
   const [name, setName] = useState("");
-  const [asin, setAsin] = useState("");
-  const [budgetTier, setBudgetTier] = useState<number>(25);
+  const [priceIn, setPriceIn] = useState("");
+  const [asinIn, setAsinIn] = useState("");
+  const [priceUs, setPriceUs] = useState("");
+  const [asinUs, setAsinUs] = useState("");
   const [category, setCategory] = useState<string>(CATEGORIES[0].slug);
   const [ageGroups, setAgeGroups] = useState<string[]>(["kids-5-7"]);
   const [occasions, setOccasions] = useState<string[]>(["birthday"]);
@@ -53,8 +50,10 @@ export default function AdminPage() {
       },
       body: JSON.stringify({
         name,
-        asin,
-        budgetTier,
+        priceIn: Number(priceIn || 0),
+        asinIn,
+        priceUs: Number(priceUs || 0),
+        asinUs,
         category,
         ageGroups,
         occasions,
@@ -71,7 +70,10 @@ export default function AdminPage() {
     }
     setProducts(data.products);
     setName("");
-    setAsin("");
+    setPriceIn("");
+    setAsinIn("");
+    setPriceUs("");
+    setAsinUs("");
     setShortPitch("");
     setWhyParentsLoveIt("");
     setImageUrl("");
@@ -129,7 +131,8 @@ export default function AdminPage() {
           Curator Admin ({products.length} items)
         </h1>
         <p className="text-sm text-stone-600">
-          Add or vet toys in <code className="rounded bg-stone-100 px-1">src/data/catalog.json</code>.
+          Add or vet toys with exact India (₹) and USA ($) prices in{" "}
+          <code className="rounded bg-stone-100 px-1">src/data/catalog.json</code>.
         </p>
       </div>
 
@@ -144,27 +147,37 @@ export default function AdminPage() {
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Product Name"
-          className="rounded-lg border border-stone-300 px-3 py-2 text-sm"
+          className="sm:col-span-2 rounded-lg border border-stone-300 px-3 py-2 text-sm"
           required
         />
         <input
-          value={asin}
-          onChange={(e) => setAsin(e.target.value)}
-          placeholder="Amazon ASIN (e.g. B000CBSNRY)"
+          type="number"
+          step="1"
+          value={priceIn}
+          onChange={(e) => setPriceIn(e.target.value)}
+          placeholder="India Price ₹ (e.g. 499)"
           className="rounded-lg border border-stone-300 px-3 py-2 text-sm"
-          required
         />
-        <select
-          value={budgetTier}
-          onChange={(e) => setBudgetTier(Number(e.target.value))}
+        <input
+          value={asinIn}
+          onChange={(e) => setAsinIn(e.target.value)}
+          placeholder="Amazon.in ASIN (optional)"
           className="rounded-lg border border-stone-300 px-3 py-2 text-sm"
-        >
-          {BUDGET_TIERS.map((t) => (
-            <option key={t} value={t}>
-              Under ${t}
-            </option>
-          ))}
-        </select>
+        />
+        <input
+          type="number"
+          step="0.01"
+          value={priceUs}
+          onChange={(e) => setPriceUs(e.target.value)}
+          placeholder="USA Price $ (e.g. 19.99)"
+          className="rounded-lg border border-stone-300 px-3 py-2 text-sm"
+        />
+        <input
+          value={asinUs}
+          onChange={(e) => setAsinUs(e.target.value)}
+          placeholder="Amazon.com ASIN (optional)"
+          className="rounded-lg border border-stone-300 px-3 py-2 text-sm"
+        />
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
@@ -188,7 +201,7 @@ export default function AdminPage() {
           placeholder="Image URL (optional, auto-generated if blank)"
           className="sm:col-span-2 rounded-lg border border-stone-300 px-3 py-2 text-sm"
         />
-        <div className="flex flex-wrap items-center gap-2 text-xs">
+        <div className="sm:col-span-2 flex flex-wrap items-center gap-2 text-xs">
           <span className="font-semibold text-stone-500">Ages:</span>
           {AGE_GROUPS.map((a) => (
             <label key={a.slug} className="flex items-center gap-1">
@@ -265,7 +278,8 @@ export default function AdminPage() {
               <p className="font-semibold text-stone-900">
                 {p.name}{" "}
                 <span className="ml-2 text-xs font-normal text-stone-500">
-                  ASIN: {p.asin} · Under ${p.budgetTier}
+                  {p.markets.IN?.available ? `🇮🇳 ₹${p.markets.IN.price}` : ""}{" "}
+                  {p.markets.US?.available ? `🇺🇸 $${p.markets.US.price}` : ""}
                 </span>
               </p>
               <p className="text-xs text-stone-600">{p.shortPitch}</p>

@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/config/site";
+import { formatPrice, SITE_CONFIG } from "@/config/site";
 import { getAllProducts } from "@/lib/catalog";
 
 function escapeXml(str: string): string {
@@ -15,15 +15,24 @@ export async function GET() {
   const products = getAllProducts(false);
 
   const itemsXml = products
-    .map(
-      (p) => `    <item>
-      <title>${escapeXml(`${p.name} (Under $${p.budgetTier})`)}</title>
+    .map((p) => {
+      const inPrice = p.markets.IN?.available
+        ? formatPrice(p.markets.IN.price, "IN")
+        : null;
+      const usPrice = p.markets.US?.available
+        ? formatPrice(p.markets.US.price, "US")
+        : null;
+      const priceLabel = [inPrice, usPrice].filter(Boolean).join(" / ");
+      const title = priceLabel ? `${p.name} (${priceLabel})` : p.name;
+
+      return `    <item>
+      <title>${escapeXml(title)}</title>
       <link>${base}/toys/${escapeXml(p.slug)}</link>
       <guid isPermaLink="true">${base}/toys/${escapeXml(p.slug)}</guid>
       <pubDate>${new Date(p.createdAt).toUTCString()}</pubDate>
       <description>${escapeXml(`${p.shortPitch} Why parents love it: ${p.whyParentsLoveIt}`)}</description>
-    </item>`
-    )
+    </item>`;
+    })
     .join("\n");
 
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
