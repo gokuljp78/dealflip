@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${base}/`, lastModified: new Date(), changeFrequency: "daily", priority: 1 },
     ...allTiers.map((tier) => ({
-      url: `${base}/${tier}`,
+      url: `${base}/under/${tier}`,
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
       priority: 0.9,

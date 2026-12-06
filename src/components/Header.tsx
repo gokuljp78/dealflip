@@ -17,7 +17,7 @@ export async function Header() {
           {market.budgetTiers.map((tier) => (
             <Link
               key={tier}
-              href={`/${tier}`}
+              href={`/under/${tier}`}
               className="transition-colors hover:text-stone-900"
             >
               Under {market.currency}

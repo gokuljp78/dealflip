@@ -44,7 +44,7 @@ export default async function HomePage() {
             {market.budgetTiers.map((tier) => (
               <Link
                 key={tier}
-                href={`/${tier}`}
+                href={`/under/${tier}`}
                 className="rounded-xl bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-amber-600"
               >
                 Under {market.currency}
@@ -62,7 +62,7 @@ export default async function HomePage() {
             Hand-Picked Toys &amp; Games ({products.length})
           </h2>
           <Link
-            href={`/${market.popularTier}`}
+            href={`/under/${market.popularTier}`}
             className="text-sm font-semibold text-amber-700 hover:underline"
           >
             Most popular: Under {market.currency}
@@ -83,7 +83,7 @@ export default async function HomePage() {
             {AGE_GROUPS.map((age) => (
               <Link
                 key={age.slug}
-                href={`/${market.popularTier}?age=${age.slug}`}
+                href={`/under/${market.popularTier}?age=${age.slug}`}
                 className="rounded-lg border border-stone-200 bg-stone-50 px-3.5 py-2 text-sm font-medium text-stone-700 hover:border-amber-300 hover:bg-amber-50"
               >
                 {age.label}
@@ -100,7 +100,7 @@ export default async function HomePage() {
             {CATEGORIES.map((cat) => (
               <Link
                 key={cat.slug}
-                href={`/${market.popularTier}?category=${cat.slug}`}
+                href={`/under/${market.popularTier}?category=${cat.slug}`}
                 className="rounded-lg border border-stone-200 bg-stone-50 px-3.5 py-2 text-sm font-medium text-stone-700 hover:border-amber-300 hover:bg-amber-50"
               >
                 {cat.label}

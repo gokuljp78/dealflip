@@ -86,7 +86,7 @@ export default async function ToyDetailPage({ params }: Props) {
           Home
         </Link>
         <span>/</span>
-        <Link href={`/${matchingTier}`} className="hover:text-stone-900">
+        <Link href={`/under/${matchingTier}`} className="hover:text-stone-900">
           Under {market.currency}
           {matchingTier.toLocaleString(locale)}
         </Link>
@@ -152,7 +152,7 @@ export default async function ToyDetailPage({ params }: Props) {
                   return (
                     <Link
                       key={ageSlug}
-                      href={`/${matchingTier}?age=${ageSlug}`}
+                      href={`/under/${matchingTier}?age=${ageSlug}`}
                       className="rounded-md bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-200"
                     >
                       {label}
@@ -173,7 +173,7 @@ export default async function ToyDetailPage({ params }: Props) {
                   return (
                     <Link
                       key={occSlug}
-                      href={`/${matchingTier}?occasion=${occSlug}`}
+                      href={`/under/${matchingTier}?occasion=${occSlug}`}
                       className="rounded-md bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-200"
                     >
                       {label}

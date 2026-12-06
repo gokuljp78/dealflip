@@ -27,7 +27,7 @@ export async function Footer() {
               {market.budgetTiers.map((tier) => (
                 <li key={tier}>
                   <Link
-                    href={`/${tier}`}
+                    href={`/under/${tier}`}
                     className="hover:text-stone-900 hover:underline"
                   >
                     Best Deals Under {market.currency}
