@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" fill="#ffffff"/>
+  <ellipse cx="200" cy="345" rx="105" ry="16" fill="#f1f5f9"/>
+  <!-- Natural hardwood Jenga stacking tower -->
+  <g stroke="#b45309" stroke-width="2">
+    <!-- Layer 1 -->
+    <rect x="135" y="305" width="43" height="22" rx="2" fill="#fde68a"/>
+    <rect x="178" y="305" width="44" height="22" rx="2" fill="#fcd34d"/>
+    <rect x="222" y="305" width="43" height="22" rx="2" fill="#f59e0b"/>
+    <!-- Layer 2 -->
+    <rect x="135" y="283" width="130" height="22" rx="2" fill="#fbbf24"/>
+    <!-- Layer 3 -->
+    <rect x="135" y="261" width="43" height="22" rx="2" fill="#fcd34d"/>
+    <rect x="178" y="261" width="44" height="22" rx="2" fill="#fde68a"/>
+    <rect x="222" y="261" width="43" height="22" rx="2" fill="#fbbf24"/>
+    <!-- Layer 4 -->
+    <rect x="135" y="239" width="130" height="22" rx="2" fill="#f59e0b"/>
+    <!-- Layer 5 (missing middle block) -->
+    <rect x="135" y="217" width="43" height="22" rx="2" fill="#fde68a"/>
+    <rect x="222" y="217" width="43" height="22" rx="2" fill="#fcd34d"/>
+    <!-- Layer 6 -->
+    <rect x="135" y="195" width="130" height="22" rx="2" fill="#fbbf24"/>
+    <!-- Layer 7 -->
+    <rect x="135" y="173" width="43" height="22" rx="2" fill="#fcd34d"/>
+    <rect x="178" y="173" width="44" height="22" rx="2" fill="#f59e0b"/>
+    <rect x="222" y="173" width="43" height="22" rx="2" fill="#fde68a"/>
+    <!-- Layer 8 -->
+    <rect x="135" y="151" width="130" height="22" rx="2" fill="#fbbf24"/>
+    <!-- Layer 9 -->
+    <rect x="135" y="129" width="43" height="22" rx="2" fill="#fde68a"/>
+    <rect x="178" y="129" width="44" height="22" rx="2" fill="#fcd34d"/>
+    <rect x="222" y="129" width="43" height="22" rx="2" fill="#fbbf24"/>
+    <!-- Layer 10 -->
+    <rect x="135" y="107" width="130" height="22" rx="2" fill="#f59e0b"/>
+    <!-- Layer 11 -->
+    <rect x="135" y="85" width="43" height="22" rx="2" fill="#fcd34d"/>
+    <rect x="178" y="85" width="44" height="22" rx="2" fill="#fde68a"/>
+    <rect x="222" y="85" width="43" height="22" rx="2" fill="#fbbf24"/>
+    <!-- Pulled block in front -->
+    <rect x="275" y="315" width="60" height="20" rx="2" transform="rotate(-12 305 325)" fill="#fcd34d"/>
+  </g>
+</svg>

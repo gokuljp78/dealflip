@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" fill="#ffffff"/>
+  <ellipse cx="200" cy="350" rx="120" ry="14" fill="#f1f5f9"/>
+  <!-- Tablet frame -->
+  <rect x="80" y="55" width="220" height="290" rx="22" fill="#0ea5e9" stroke="#0284c7" stroke-width="4"/>
+  <!-- Screen -->
+  <rect x="96" y="75" width="188" height="225" rx="10" fill="#0f172a"/>
+  <!-- Rainbow doodle -->
+  <path d="M122 195 C122 140, 258 140, 258 195" fill="none" stroke="#f43f5e" stroke-width="7" stroke-linecap="round"/>
+  <path d="M132 195 C132 152, 248 152, 248 195" fill="none" stroke="#facc15" stroke-width="7" stroke-linecap="round"/>
+  <path d="M142 195 C142 164, 238 164, 238 195" fill="none" stroke="#4ade80" stroke-width="7" stroke-linecap="round"/>
+  <path d="M152 195 C152 176, 228 176, 228 195" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="145" cy="245" r="16" fill="none" stroke="#c084fc" stroke-width="4"/>
+  <path d="M185 255 L205 225 L225 255 Z" fill="none" stroke="#fb923c" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Erase button -->
+  <circle cx="190" cy="322" r="11" fill="#ffffff"/>
+  <circle cx="190" cy="322" r="6" fill="#e2e8f0"/>
+  <!-- Stylus pen -->
+  <g transform="translate(322 195) rotate(12)">
+    <rect x="-7" y="-110" width="14" height="205" rx="7" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+    <polygon points="-7,95 7,95 0,118" fill="#1e293b"/>
+  </g>
+</svg>

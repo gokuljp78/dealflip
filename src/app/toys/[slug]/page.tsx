@@ -96,12 +96,12 @@ export default async function ToyDetailPage({ params }: Props) {
 
       {/* Main Product Overview */}
       <article className="overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-xs">
-        <div className="bg-stone-100">
+        <div className="bg-white border-b border-stone-100 p-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={imgSrc}
             alt={product.name}
-            className="aspect-[16/9] max-h-80 w-full object-cover"
+            className="mx-auto aspect-[16/9] max-h-80 w-full object-contain"
           />
         </div>
         <div className="p-8">

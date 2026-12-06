@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { AGE_GROUPS, formatPrice, MARKETS, type CountryCode } from "@/config/site";
+import {
+  AGE_GROUPS,
+  CATEGORIES,
+  formatPrice,
+  MARKETS,
+  type CountryCode,
+} from "@/config/site";
 import type { ToyProduct } from "@/lib/catalog";
 
 export function ProductCard({
@@ -25,37 +31,43 @@ export function ProductCard({
     ? Math.round(((mrp - listing.price) / mrp) * 100)
     : null;
 
+  const categoryLabel =
+    CATEGORIES.find((c) => c.slug === product.category)?.label ||
+    product.category;
   const ageLabel =
     AGE_GROUPS.find((a) => a.slug === product.ageGroups[0])?.shortLabel ||
     "All ages";
 
   return (
-    <article className="flex flex-col justify-between overflow-hidden rounded-xl border border-stone-200 bg-white transition hover:border-stone-300 hover:shadow-md">
+    <article className="flex flex-col justify-between overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xs transition hover:border-amber-300 hover:shadow-md">
       <div>
         <Link
           href={`/toys/${product.slug}`}
-          className="relative block bg-stone-50 p-2"
+          className="relative block border-b border-stone-100 bg-white p-3"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={imgSrc}
             alt={product.name}
-            className="aspect-square w-full rounded-lg object-cover transition duration-300 hover:scale-[1.02]"
+            className="aspect-square w-full rounded-lg object-contain transition duration-300 hover:scale-[1.03]"
             loading="lazy"
           />
           {product.badge && (
-            <span className="absolute top-3 left-3 rounded bg-stone-900/85 px-2 py-0.5 text-[10px] font-semibold text-white">
+            <span className="absolute top-2.5 left-2.5 rounded-full bg-amber-500 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-xs">
               {product.badge}
             </span>
           )}
         </Link>
 
-        <div className="px-3.5 pt-2.5">
-          <p className="text-[11px] font-semibold text-stone-500">
-            {product.brand || "DealFlip Curated"}
-          </p>
+        <div className="px-3.5 pt-3">
+          <div className="flex items-center justify-between gap-1 text-[11px]">
+            <span className="font-semibold text-amber-700">{categoryLabel}</span>
+            <span className="truncate text-stone-500">
+              {product.brand || "DealFlip Pick"}
+            </span>
+          </div>
 
-          <h3 className="mt-0.5 line-clamp-2 text-sm font-medium leading-snug text-stone-900">
+          <h3 className="mt-1 line-clamp-2 min-h-[2.5rem] text-sm font-bold leading-snug text-stone-900">
             <Link href={`/toys/${product.slug}`} className="hover:text-amber-700">
               {product.name}
             </Link>
@@ -77,7 +89,7 @@ export function ProductCard({
 
           {/* Price + M.R.P. + Discount */}
           <div className="mt-2 flex flex-wrap items-baseline gap-1.5">
-            <span className="text-xl font-bold tracking-tight text-stone-900">
+            <span className="text-xl font-extrabold tracking-tight text-stone-900">
               {formatPrice(listing.price, country)}
             </span>
             {mrp && (
@@ -89,18 +101,24 @@ export function ProductCard({
               </span>
             )}
             {discountPct && discountPct > 0 && (
-              <span className="text-xs font-medium text-stone-700">
-                ({discountPct}% off)
+              <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                {discountPct}% off
               </span>
             )}
           </div>
 
+          {/* Hand-picked note */}
+          <p className="mt-2.5 line-clamp-2 rounded-lg bg-amber-50/70 p-2 text-[11px] leading-relaxed text-stone-700">
+            <span className="font-semibold text-stone-900">Hand-picked: </span>
+            {product.whyParentsLoveIt}
+          </p>
+
           {/* Delivery & Age */}
-          <p className="mt-1.5 text-[11px] text-stone-600">
+          <p className="mt-2 text-[11px] text-stone-500">
             {product.prime !== false && (
               <span className="font-semibold text-sky-700">✓ Prime · </span>
             )}
-            Age: {ageLabel}
+            Ages {ageLabel}
           </p>
         </div>
       </div>
@@ -108,11 +126,11 @@ export function ProductCard({
       <div className="p-3.5 pt-3">
         <Link
           href={`/toys/${product.slug}`}
-          className="block w-full rounded-full bg-[#FFD814] px-3 py-2 text-center text-xs font-semibold text-stone-900 shadow-2xs transition hover:bg-[#F7CA00]"
+          className="block w-full rounded-full bg-[#FFD814] px-3 py-2 text-center text-xs font-bold text-stone-900 shadow-2xs transition hover:bg-[#F7CA00]"
         >
           {variantCount && variantCount > 1
-            ? `See ${variantCount} Options`
-            : `View on ${MARKETS[country].label}`}
+            ? `See ${variantCount} Options →`
+            : `View Pick (${MARKETS[country].label}) →`}
         </Link>
       </div>
     </article>

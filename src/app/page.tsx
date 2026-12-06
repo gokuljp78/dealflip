@@ -2,7 +2,7 @@ import Link from "next/link";
 import { AGE_GROUPS, CATEGORIES, SITE_CONFIG } from "@/config/site";
 import { getLiveOrCatalogProducts } from "@/lib/live-catalog";
 import { getServerMarket } from "@/lib/country";
-import { ProductCard } from "@/components/ProductCard";
+import { CatalogBrowser } from "@/components/CatalogBrowser";
 
 export const instant = false;
 
@@ -14,30 +14,38 @@ export default async function HomePage() {
   const locale = market.code === "IN" ? "en-IN" : "en-US";
 
   return (
-    <div className="space-y-14">
-      {/* Hero */}
-      <section className="rounded-3xl border border-amber-200/80 bg-gradient-to-br from-amber-50 via-white to-stone-50 p-8 sm:p-12">
-        <p className="text-xs font-semibold uppercase tracking-widest text-amber-700">
-          {market.flag} {market.label} Curated Deal &amp; Gift Guide ({market.currency})
-        </p>
-        <h1 className="mt-3 max-w-2xl text-3xl font-extrabold tracking-tight text-stone-900 sm:text-5xl">
+    <div className="space-y-10">
+      {/* ToysUnder-inspired Hand-Picked Hero */}
+      <section className="rounded-3xl border border-amber-200/80 bg-gradient-to-br from-amber-50 via-white to-stone-50 p-7 sm:p-10">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full bg-amber-500 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">
+            Hand-Picked Bestsellers
+          </span>
+          <span className="text-xs font-semibold text-stone-600">
+            {market.flag} {market.label} ({market.currency}) ·{" "}
+            {source === "live" ? "Live Amazon API" : "Curated from Amazon.in Bestsellers"}
+          </span>
+        </div>
+
+        <h1 className="mt-3 max-w-3xl text-3xl font-extrabold tracking-tight text-stone-900 sm:text-5xl">
           {SITE_CONFIG.tagline}
         </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-stone-600 sm:text-lg">
-          {SITE_CONFIG.description}
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-stone-600">
+          Every toy below is hand-picked from top Amazon bestsellers — organized by
+          category and exact price range so you find customer-favorite gifts in seconds.
         </p>
 
-        {/* Budget Tier Pills */}
-        <div className="mt-8">
+        {/* Direct Price Range Landing Pages (like toysunder.com/10) */}
+        <div className="mt-6">
           <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-            Pick your budget ({market.currency})
+            Shop dedicated price pages
           </p>
-          <div className="mt-3 flex flex-wrap gap-3">
+          <div className="mt-2.5 flex flex-wrap gap-2.5">
             {market.budgetTiers.map((tier) => (
               <Link
                 key={tier}
                 href={`/${tier}`}
-                className="rounded-xl bg-stone-900 px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-amber-600"
+                className="rounded-xl bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-amber-600"
               >
                 Under {market.currency}
                 {tier.toLocaleString(locale)}
@@ -47,7 +55,25 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Browse by Age & Category */}
+      {/* Interactive Category + Price Range Hand-Picked Grid */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-2xl font-bold tracking-tight text-stone-900">
+            Hand-Picked Toys &amp; Games ({products.length})
+          </h2>
+          <Link
+            href={`/${market.popularTier}`}
+            className="text-sm font-semibold text-amber-700 hover:underline"
+          >
+            Most popular: Under {market.currency}
+            {market.popularTier.toLocaleString(locale)} →
+          </Link>
+        </div>
+
+        <CatalogBrowser products={products} country={market.code} />
+      </section>
+
+      {/* Quick Age & Category Links */}
       <section className="grid gap-6 md:grid-cols-2">
         <div className="rounded-2xl border border-stone-200 bg-white p-6">
           <h2 className="text-sm font-bold uppercase tracking-wider text-stone-500">
@@ -81,45 +107,6 @@ export default async function HomePage() {
               </Link>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Curated Catalog */}
-      <section>
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <div className="flex items-center gap-3">
-            <h2 className="text-2xl font-bold tracking-tight text-stone-900">
-              Available in {market.label} ({products.length})
-            </h2>
-            <span
-              className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                source === "live"
-                  ? "bg-emerald-100 text-emerald-800"
-                  : "bg-stone-100 text-stone-600"
-              }`}
-            >
-              {source === "live"
-                ? "● Live Amazon API"
-                : "Curated Mode (Add PA-API keys for live)"}
-            </span>
-          </div>
-          <Link
-            href={`/${market.popularTier}`}
-            className="text-sm font-semibold text-amber-700 hover:underline"
-          >
-            Most popular: Under {market.currency}
-            {market.popularTier.toLocaleString(locale)} →
-          </Link>
-        </div>
-
-        <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-          {products.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              country={market.code}
-            />
-          ))}
         </div>
       </section>
     </div>

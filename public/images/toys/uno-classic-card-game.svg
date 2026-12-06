@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" fill="#ffffff"/>
+  <ellipse cx="200" cy="340" rx="130" ry="16" fill="#f1f5f9"/>
+  <!-- Blue card -->
+  <g transform="translate(150 220) rotate(-18)">
+    <rect x="-52" y="-78" width="104" height="156" rx="12" fill="#2563eb" stroke="#ffffff" stroke-width="5"/>
+    <ellipse cx="0" cy="0" rx="34" ry="52" transform="rotate(24)" fill="#ffffff" fill-opacity="0.22"/>
+    <text x="0" y="16" font-family="system-ui,sans-serif" font-size="44" font-weight="900" fill="#ffffff" text-anchor="middle">7</text>
+  </g>
+  <!-- Green card -->
+  <g transform="translate(182 205) rotate(-6)">
+    <rect x="-52" y="-78" width="104" height="156" rx="12" fill="#16a34a" stroke="#ffffff" stroke-width="5"/>
+    <ellipse cx="0" cy="0" rx="34" ry="52" transform="rotate(24)" fill="#ffffff" fill-opacity="0.22"/>
+    <text x="0" y="16" font-family="system-ui,sans-serif" font-size="38" font-weight="900" fill="#ffffff" text-anchor="middle">+2</text>
+  </g>
+  <!-- Yellow card -->
+  <g transform="translate(218 205) rotate(7)">
+    <rect x="-52" y="-78" width="104" height="156" rx="12" fill="#eab308" stroke="#ffffff" stroke-width="5"/>
+    <ellipse cx="0" cy="0" rx="34" ry="52" transform="rotate(24)" fill="#ffffff" fill-opacity="0.25"/>
+    <text x="0" y="16" font-family="system-ui,sans-serif" font-size="44" font-weight="900" fill="#1c1917" text-anchor="middle">4</text>
+  </g>
+  <!-- Red front hero card / deck -->
+  <g transform="translate(248 220) rotate(18)">
+    <rect x="-54" y="-80" width="108" height="160" rx="12" fill="#dc2626" stroke="#ffffff" stroke-width="5"/>
+    <ellipse cx="0" cy="0" rx="38" ry="56" transform="rotate(25)" fill="#facc15"/>
+    <text x="0" y="12" font-family="system-ui,sans-serif" font-size="30" font-weight="900" fill="#dc2626" text-anchor="middle" stroke="#ffffff" stroke-width="1">UNO</text>
+  </g>
+</svg>
